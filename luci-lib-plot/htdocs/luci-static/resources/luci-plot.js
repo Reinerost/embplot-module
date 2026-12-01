@@ -990,31 +990,6 @@ return (() => {
     }
 
 
-    function colorizeBands(svg, series)
-    {
-        series.forEach((s, index) => {
-            if (!s.minValue || !s.maxValue)
-                return;
-
-            const line = svg.querySelector(
-            `.luci-plot-line.luci-plot-series-${index}`
-            );
-
-            if (!line)
-                return;
-
-            const stroke = getComputedStyle(line).stroke;
-
-            if (!stroke || stroke === 'none')
-                return;
-
-            svg.querySelectorAll(
-            `.luci-plot-band.luci-plot-series-${index}`
-            ).forEach(band => band.setAttribute('fill', stroke));
-        });
-    }
-
-
     function findNearestPoint(data, x)
     {
         if (!data.length)
@@ -1068,21 +1043,6 @@ return (() => {
                 class: `luci-plot-hover-point luci-plot-series-${index}`,
                 r: 3.5
             });
-
-            /*
-             * Copy the actual line colour. This keeps hover markers
-             * independent of the application's colour scheme.
-             */
-            const seriesLine = svg.querySelector(
-            `.luci-plot-line.luci-plot-series-${index}`
-            );
-
-            if (seriesLine) {
-                const stroke = getComputedStyle(seriesLine).stroke;
-
-                if (stroke && stroke !== 'none')
-                    point.setAttribute('stroke', stroke);
-            }
 
             hover.appendChild(point);
             return point;
@@ -1141,7 +1101,7 @@ return (() => {
 
                 row.className = 'luci-plot-tooltip-row';
                 marker.className =
-                    `luci-plot-tooltip-marker luci-plot-marker-${index}`;
+                    `luci-plot-tooltip-marker luci-plot-series-${index}`;
                 label.className = 'luci-plot-tooltip-label';
                 value.className = 'luci-plot-tooltip-value';
 
@@ -1217,7 +1177,7 @@ return (() => {
                     return;
                 }
 
-                marker.setAttribute('visibility', 'visible');
+                marker.setAttribute('visibility', 'inherit');
                 marker.setAttribute('cx', x);
                 marker.setAttribute('cy', scale.axes[series[index].axis].ys(y));
             });
@@ -1253,7 +1213,7 @@ return (() => {
             const marker = document.createElement('span');
 
             marker.className =
-                `luci-plot-marker luci-plot-marker-${index}`;
+                `luci-plot-marker luci-plot-series-${index}`;
 
             const label = document.createElement('span');
 
@@ -1346,7 +1306,6 @@ return (() => {
         renderSeries(svg, data, scale, series);
 
         target.appendChild(svg);
-        colorizeBands(svg, series);
 
         const hover = options.hover === false
         ? null
