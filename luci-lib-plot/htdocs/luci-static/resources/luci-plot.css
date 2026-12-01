@@ -6,20 +6,6 @@
  * Licensed under the Apache License, Version 2.0.
  */
 
-body {
-    font-family: sans-serif;
-    margin: 30px;
-    background: #f8f8f8;
-}
-
-.test-plot {
-    max-width: 900px;
-    margin-bottom: 40px;
-    padding: 20px;
-    background: white;
-    border: 1px solid #ccc;
-}
-
 .luci-plot {
     display: block;
     width: 100%;
