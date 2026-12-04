@@ -25,6 +25,7 @@ if (!document.querySelector('link[href*="embplot.css"]')) {
 
 return (() => {
     const SVG_NS = 'http://www.w3.org/2000/svg';
+    const SERIES_COLOR_COUNT = 7;
 
     const DEFAULT_GEOMETRY = {
         width: 600,
@@ -522,6 +523,8 @@ return (() => {
             });
         });
 
+        result.sort((a, b) => a.x - b.x);
+
         return result;
     }
 
@@ -853,14 +856,20 @@ return (() => {
             );
             break;
 
-            case 'time':
-                ticks =
-                makeTimeTicks(
-            scale.xmin,
-            scale.xmax,
-            5
-            );
-            break;
+            case 'time': {
+                const plotWidth =
+                    geometry.width - geometry.left - geometry.right;
+
+                const targetTicks =
+                    Math.max(2, Math.floor(plotWidth / 150));
+
+                ticks = makeTimeTicks(
+                    scale.xmin,
+                    scale.xmax,
+                    targetTicks
+                );
+                break;
+            }
 
             default:
                 ticks =
@@ -920,7 +929,7 @@ return (() => {
 
                     svg.appendChild(svgElement('polygon', {
                         class:
-                            `embplot-band embplot-series-${seriesIndex}`,
+                            `embplot-band embplot-series-${seriesIndex % SERIES_COLOR_COUNT}`,
                         points: upper.concat(lower).join(' ')
                     }));
 
@@ -960,7 +969,7 @@ return (() => {
 
                 svg.appendChild(svgElement('polyline', {
                     class:
-                        `embplot-line embplot-series-${seriesIndex}`,
+                        `embplot-line embplot-series-${seriesIndex % SERIES_COLOR_COUNT}`,
                     points: points,
                     fill: 'none'
                 }));
@@ -1022,9 +1031,7 @@ return (() => {
 
     function renderHover(target, svg, data, scale, xdef, series, geometry)
     {
-        const hoverData = data
-            .slice()
-                .sort((a, b) => a.x - b.x);
+        const hoverData = data;
 
         const hover = svgElement('g', {
             class: 'embplot-hover',
@@ -1041,7 +1048,7 @@ return (() => {
 
         const points = series.map((s, index) => {
             const point = svgElement('circle', {
-                class: `embplot-hover-point embplot-series-${index}`,
+                class: `embplot-hover-point embplot-series-${index % SERIES_COLOR_COUNT}`,
                 r: 3.5
             });
 
@@ -1102,7 +1109,7 @@ return (() => {
 
                 row.className = 'embplot-tooltip-row';
                 marker.className =
-                    `embplot-tooltip-marker embplot-series-${index}`;
+                    `embplot-tooltip-marker embplot-series-${index % SERIES_COLOR_COUNT}`;
                 label.className = 'embplot-tooltip-label';
                 value.className = 'embplot-tooltip-value';
 
@@ -1220,7 +1227,7 @@ return (() => {
             const marker = document.createElement('span');
 
             marker.className =
-                `embplot-marker embplot-series-${index}`;
+                `embplot-marker embplot-series-${index % SERIES_COLOR_COUNT}`;
 
             const label = document.createElement('span');
 
