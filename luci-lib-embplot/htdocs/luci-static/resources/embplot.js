@@ -1140,9 +1140,9 @@ return (() => {
             tooltip.style.top = `${Math.max(4, top)}px`;
         }
 
-        overlay.addEventListener('pointermove', event => {
+        function updateHover(event)
+        {
             const rect = svg.getBoundingClientRect();
-
             if (!rect.width)
                 return;
 
@@ -1187,10 +1187,16 @@ return (() => {
             setTooltip(point);
             tooltip.hidden = false;
             positionTooltip(event);
-        });
+        }
 
+        overlay.addEventListener('pointerdown', updateHover);
+        overlay.addEventListener('pointermove', updateHover);
         overlay.addEventListener('pointerleave', hide);
-
+        overlay.addEventListener('pointercancel', hide);
+        overlay.addEventListener('pointerup', event => {
+            if (event.pointerType !== 'mouse')
+                hide();
+        });
         return {
             group: hover,
             overlay: overlay,
