@@ -22,17 +22,17 @@
 }
 
 .embplot-grid line {
-    stroke: #ddd;
+    stroke: var(--embplot-grid);
     stroke-width: 1;
 }
 
 .embplot-x-axis line {
-    stroke: #777;
+    stroke: var(--embplot-axis);
     stroke-width: 1;
 }
 
 .embplot-axis-label {
-    fill: #555;
+    fill: var(--embplot-label);
     font-size: 10px;
 }
 
@@ -95,6 +95,12 @@
 /* Hover */
 
 .embplot-container {
+    --embplot-background: var(--background-color-high, #fff);
+    --embplot-text: var(--text-color-highest, #222);
+    --embplot-label: var(--text-color-high, #555);
+    --embplot-grid: var(--border-color-low, #ddd);
+    --embplot-axis: var(--text-color-medium, #777);
+    --embplot-border: var(--border-color-high, #ccc);
     position: relative;
     width: 100%;
     max-width: 800px;
@@ -115,7 +121,7 @@
 
 .embplot-hover-point {
     stroke: var(--embplot-series-color);
-    fill: white;
+    fill: var(--embplot-background);
     stroke-width: 2;
     pointer-events: none;
 }
@@ -125,9 +131,10 @@
     z-index: 10;
     min-width: 140px;
     padding: 7px 9px;
-    border: 1px solid rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--embplot-border);
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.96);
+    background: var(--embplot-background);
+    color: var(--embplot-text);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     font-size: 12px;
     line-height: 1.35;
